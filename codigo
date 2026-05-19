@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct No {
+    int cpf;
+    struct No *prox;
+};
+int buscarCidadao(struct No *head, int cpf_buscado) {
+    while (head != NULL) {
+        if (head->cpf == cpf_buscado) {
+            return 1;
+        }
+        head = head->prox;
+    }
+    return 0;
+}
+struct No* inserir(struct No *head, int cpf) {
+    struct No *novo_no = (struct No*)malloc(sizeof(struct No));
+    novo_no->cpf = cpf;
+    novo_no->prox = head;
+    return novo_no;
+}
+int main() {
+    struct No *lista = NULL;
+    lista = inserir(lista, 123456789);
+    lista = inserir(lista, 987654321);
+    lista = inserir(lista, 456123789);
+    int cpf_teste_1 = 987654321;
+    int resultado_1 = buscarCidadao(lista, cpf_teste_1);
+    printf("Resultado da busca pelo CPF %d: %d\n", cpf_teste_1, resultado_1);
+    int cpf_teste_2 = 111222333;
+    int resultado_2 = buscarCidadao(lista, cpf_teste_2);
+    printf("Resultado da busca pelo CPF %d: %d\n", cpf_teste_2, resultado_2);
+}
